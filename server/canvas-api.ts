@@ -48,7 +48,7 @@ async function serve(handler: (r: Request) => Promise<Response>, req: IncomingMe
   res.on("close", () => ac.abort());
   const headers = new Headers();
   for (const [k, v] of Object.entries(req.headers)) if (typeof v === "string" && k !== "content-length") headers.set(k, v);
-  const body = req.method === "POST" ? await readBody(req) : undefined;
+  const body = req.method === "POST" ? new Uint8Array(await readBody(req)) : undefined;
   const out = await handler(new Request(`http://localhost${req.url}`, { method: req.method, headers, body, signal: ac.signal }));
   res.statusCode = out.status;
   out.headers.forEach((v, k) => res.setHeader(k, v));
