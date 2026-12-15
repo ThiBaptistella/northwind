@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Canvas, type PinDetail } from "@brandrail/canvas/react";
 import type { UiCatalog, UiSpec } from "@brandrail/engine";
 
-const SUGGESTIONS = ["Sales by week for the last 30 days", "Top 5 customers this month", "Which products are running low?", "Orders waiting to ship"];
+const SUGGESTIONS = ["Shop overview for the last 30 days", "Sales by category this month", "Top customers and what they buy", "Which products are running low?"];
 const STORE = "northwind.pins";
 
 type Pin = { id: string; title: string; spec: UiSpec };

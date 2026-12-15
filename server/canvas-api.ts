@@ -11,6 +11,15 @@ import { pathToFileURL } from "node:url";
 import type { Plugin } from "vite";
 import { northwindTools } from "./tools.ts";
 
+interface TurnLog {
+  kind: string;
+  title?: string;
+  spec: { nodes: Record<string, unknown> };
+  gaps: Array<{ need: string; why?: string }>;
+  usage: { input: number; output: number; cacheRead?: number; cacheWrite?: number; calls: number };
+  timings: { totalMs: number; modelMs: number; toolMs: number };
+}
+
 export interface CanvasEnv {
   brandrailDir: string;
   apiKey?: string;
@@ -28,7 +37,13 @@ async function setup(env: CanvasEnv) {
         model: canvas.anthropicModel({ apiKey: env.apiKey, model: env.model }),
         catalog,
         tools: northwindTools,
-        onTurn: async (r: { gaps: Array<{ need: string; why?: string }> }) => {
+        onTurn: async (r: TurnLog) => {
+          const s = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+          const u = r.usage;
+          console.log(
+            `[canvas] ${r.kind}${r.title ? ` "${r.title}"` : ""}: ${s(r.timings.totalMs)} (model ${s(r.timings.modelMs)} over ${u.calls} calls, tools ${r.timings.toolMs} ms)` +
+              ` · tokens in ${u.input} + cache read ${u.cacheRead ?? 0} + cache write ${u.cacheWrite ?? 0}, out ${u.output} · ${Object.keys(r.spec.nodes).length} nodes`,
+          );
           for (const g of r.gaps) console.log(`[canvas] gap: ${g.need}${g.why ? ` (${g.why})` : ""}`);
         },
       })

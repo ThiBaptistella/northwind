@@ -15,10 +15,48 @@ const customer = (id: string) => customers.find((c) => c.id === id)!;
 const STATUSES: OrderStatus[] = ["paid", "shipped", "delivered", "refunded", "cancelled"];
 const counted = (s: OrderStatus) => s !== "refunded" && s !== "cancelled";
 
+const revenueOf = (from: string, to: string) => orders.filter((o) => o.date >= from && o.date < to && counted(o.status));
+const pct = (now: number, before: number) => (before ? Math.round(((now - before) / before) * 1000) / 10 : 0);
+
 export const northwindTools: Tool[] = [
   {
+    name: "shop_kpis",
+    description:
+      "The shop's key figures for a period, each with its change (percent) against the period before and a daily trend: revenue (AUD), orders, average order value (AUD), refund rate (percent). One call for a dashboard's top row. Returns { period, revenue: { value, delta }, orders: { value, delta }, averageOrder: { value, delta }, refundRate: { value, delta }, trend: [{ date, revenue, orders }] } (bind a Stat value to /dN/revenue/value, its delta to /dN/revenue/delta, its trend to /dN/trend).",
+    input: { type: "object", properties: { days: { type: "integer", minimum: 7, maximum: 30, description: "Length of the period (default 30)" } } },
+    async run(args) {
+      const days = num(obj(args).days, 30, 30);
+      const from = since(days);
+      const before = since(days * 2);
+      const end = "9999";
+      const now = revenueOf(from, end);
+      const prev = revenueOf(before, from);
+      const all = orders.filter((o) => o.date >= from);
+      const allPrev = orders.filter((o) => o.date >= before && o.date < from);
+      const rev = now.reduce((s, o) => s + o.total, 0);
+      const revPrev = prev.reduce((s, o) => s + o.total, 0);
+      const refunds = all.filter((o) => o.status === "refunded").length / (all.length || 1);
+      const refundsPrev = allPrev.filter((o) => o.status === "refunded").length / (allPrev.length || 1);
+      const daily = new Map<string, { date: string; revenue: number; orders: number }>();
+      for (let d = days - 1; d >= 0; d--) daily.set(since(d), { date: since(d), revenue: 0, orders: 0 });
+      for (const o of now) {
+        const r = daily.get(o.date);
+        if (r) (r.revenue += o.total), r.orders++;
+      }
+      const trend = [...daily.values()].map((r) => ({ ...r, revenue: aud(r.revenue) }));
+      return {
+        period: `last ${days} days`,
+        revenue: { value: aud(rev), delta: pct(rev, revPrev) },
+        orders: { value: now.length, delta: pct(now.length, prev.length) },
+        averageOrder: { value: aud(rev / (now.length || 1)), delta: pct(rev / (now.length || 1), revPrev / (prev.length || 1)) },
+        refundRate: { value: Math.round(refunds * 1000) / 10, delta: pct(refunds, refundsPrev) },
+        trend,
+      };
+    },
+  },
+  {
     name: "list_orders",
-    description: "Recent orders, newest first. Totals are AUD.",
+    description: "Recent orders, newest first. Totals are AUD. Returns [{ order, date, customer, status, items, total }].",
     input: { type: "object", properties: { status: { type: "string", enum: STATUSES }, days: { type: "integer", minimum: 1, maximum: 60, description: "How far back (default 30)" }, limit: { type: "integer", minimum: 1, maximum: 50 } } },
     async run(args) {
       const a = obj(args);
@@ -31,7 +69,7 @@ export const northwindTools: Tool[] = [
   },
   {
     name: "sales_summary",
-    description: "Revenue (AUD, excluding refunded and cancelled orders) and order counts, grouped by day, week, category or status.",
+    description: "Revenue (AUD, excluding refunded and cancelled orders) and order counts, grouped by day, week, category or status. Returns [{ group, orders, revenue }].",
     input: { type: "object", required: ["groupBy"], properties: { groupBy: { type: "string", enum: ["day", "week", "category", "status"] }, days: { type: "integer", minimum: 1, maximum: 60 } } },
     async run(args) {
       const a = obj(args);
@@ -62,7 +100,7 @@ export const northwindTools: Tool[] = [
   },
   {
     name: "list_products",
-    description: "Products with price (AUD) and units in stock. lowStock: only products with fewer than 15 left.",
+    description: "Products with price (AUD) and units in stock. lowStock: only products with fewer than 15 left. Returns [{ sku, product, category, price, stock }].",
     input: { type: "object", properties: { category: { type: "string", enum: ["Coffee", "Tea", "Homeware", "Pantry"] }, lowStock: { type: "boolean" } } },
     async run(args) {
       const a = obj(args);
@@ -71,7 +109,7 @@ export const northwindTools: Tool[] = [
   },
   {
     name: "top_customers",
-    description: "Customers by revenue (AUD, excluding refunded and cancelled orders).",
+    description: "Customers by revenue (AUD, excluding refunded and cancelled orders). Returns [{ customer, city, segment, orders, revenue }].",
     input: { type: "object", properties: { days: { type: "integer", minimum: 1, maximum: 60 }, limit: { type: "integer", minimum: 1, maximum: 15 } } },
     async run(args) {
       const a = obj(args);

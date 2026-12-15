@@ -2643,6 +2643,619 @@
         }
       },
       "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Stat",
+      "aliases": [
+        "KPI",
+        "Metric",
+        "StatCard",
+        "Scorecard",
+        "KpiTile"
+      ],
+      "description": "A key figure (KPI) with its change against the last period and a sparkline. Put 3 or 4 in a row at the top of a dashboard.",
+      "usageRules": [
+        "Bind value to a single number, e.g. /d1/0/revenue",
+        "Set format: currency for money, percent for rates",
+        "Set goodWhen: down for costs, churn, refunds and wait times",
+        "Don't use Stat for lists; use RankList or Table"
+      ],
+      "example": "<Stat label=\"Revenue this month\" value={48210} format=\"currency\" delta={12.4} deltaLabel=\"vs last month\" trend={weekly} trendKey=\"revenue\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "What the number is, e.g. \"Revenue this month\"."
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true,
+          "description": "The figure. Numbers count up when they appear and are formatted with `format`; text is shown as it is."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "A short note under the figure."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO currency code when format is \"currency\". Defaults to AUD."
+        },
+        {
+          "name": "delta",
+          "type": "number",
+          "description": "Change against the previous period, in percent (12.5 means +12.5%)."
+        },
+        {
+          "name": "deltaLabel",
+          "type": "string",
+          "description": "What the change compares with, e.g. \"vs last month\"."
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"",
+          "description": "How to show the value: \"number\", \"currency\", \"percent\" or \"compact\" (12.4k)."
+        },
+        {
+          "name": "goodWhen",
+          "type": "\"up\" | \"down\"",
+          "description": "Whether up is good (revenue) or bad (churn, refunds). Defaults to \"up\"."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "trend",
+          "type": "unknown[]",
+          "description": "Recent values for a sparkline: numbers, or rows with trendKey."
+        },
+        {
+          "name": "trendKey",
+          "type": "string",
+          "description": "The field to read in each trend row."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-stat",
+          "example": "<br-stat label=\"Label\" value=\"Value\"></br-stat>",
+          "props": [
+            {
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "required": true,
+              "type": "string | number"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            },
+            {
+              "name": "delta",
+              "type": "number"
+            },
+            {
+              "name": "delta-label",
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "type": "\"number\" | \"currency\" | \"percent\" | \"compact\""
+            },
+            {
+              "name": "good-when",
+              "type": "\"up\" | \"down\""
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "trend",
+              "type": "unknown[]"
+            },
+            {
+              "name": "trend-key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Chart",
+      "aliases": [
+        "Graph",
+        "LineChart",
+        "BarChart",
+        "AreaChart",
+        "DonutChart",
+        "PieChart",
+        "Plot",
+        "Trend"
+      ],
+      "description": "Trends, comparisons and shares from rows of data: line or area over time, bar to compare, stacked-bar for parts over time, horizontal-bar for ranked categories, donut for a share of a total.",
+      "usageRules": [
+        "Bind data to a result's rows and name x and series fields",
+        "Use line or area for dates, bar for a few categories, donut for at most 6 parts",
+        "Give every chart a title",
+        "Don't put more than 4 series in one chart"
+      ],
+      "example": "<Chart type=\"area\" title=\"Revenue by week\" data={weeks} x=\"week\" series={[\"revenue\"]} format=\"currency\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "data",
+          "type": "unknown[]",
+          "required": true,
+          "description": "The rows to plot (bind a data result here)."
+        },
+        {
+          "name": "type",
+          "type": "\"line\" | \"area\" | \"bar\" | \"stacked-bar\" | \"horizontal-bar\" | \"donut\"",
+          "required": true,
+          "description": "The kind of chart: \"line\" or \"area\" for trends over time, \"bar\" to compare, \"stacked-bar\" for parts of a whole over time, \"horizontal-bar\" for ranked categories, \"donut\" for a share of a total (up to 6 slices)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO currency code when format is \"currency\". Defaults to AUD."
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"",
+          "description": "How to show values: \"number\", \"currency\", \"percent\" or \"compact\"."
+        },
+        {
+          "name": "height",
+          "type": "number",
+          "description": "Height of the plot in pixels (default 240)."
+        },
+        {
+          "name": "series",
+          "type": "string[]",
+          "description": "The numeric fields to plot, one series each. Defaults to the first numeric field."
+        },
+        {
+          "name": "seriesLabels",
+          "type": "string[]",
+          "description": "Labels for the series, in the same order (defaults to the field names)."
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "description": "A short line under the heading, e.g. the period."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Heading above the chart."
+        },
+        {
+          "name": "x",
+          "type": "string",
+          "description": "The field for the x axis (dates or categories), or the slice label for a donut."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-chart",
+          "example": "<br-chart data=\"[\u2026]\" type=\"Type\"></br-chart>",
+          "props": [
+            {
+              "name": "data",
+              "required": true,
+              "type": "unknown[]"
+            },
+            {
+              "name": "type",
+              "required": true,
+              "type": "\"line\" | \"area\" | \"bar\" | \"stacked-bar\" | \"horizontal-bar\" | \"donut\""
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "type": "\"number\" | \"currency\" | \"percent\" | \"compact\""
+            },
+            {
+              "name": "height",
+              "type": "number"
+            },
+            {
+              "name": "series",
+              "type": "string[]"
+            },
+            {
+              "name": "series-labels",
+              "type": "string[]"
+            },
+            {
+              "name": "subtitle",
+              "type": "string"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "x",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "RankList",
+      "aliases": [
+        "Leaderboard",
+        "TopList",
+        "Ranking"
+      ],
+      "description": "The top rows by one value (top customers, best products, slowest routes), each with a bar against the leader.",
+      "usageRules": [
+        "Bind items and set labelKey and valueKey",
+        "Use secondaryKey for context such as the city or plan",
+        "Don't use RankList for more than 10 rows; use Table"
+      ],
+      "example": "<RankList title=\"Top customers\" items={customers} labelKey=\"customer\" valueKey=\"revenue\" secondaryKey=\"city\" format=\"currency\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "items",
+          "type": "unknown[]",
+          "required": true,
+          "description": "The rows to rank (bind a data result here)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "currency",
+          "type": "string",
+          "description": "ISO currency code when format is \"currency\". Defaults to AUD."
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"",
+          "description": "How to show values: \"number\", \"currency\", \"percent\" or \"compact\"."
+        },
+        {
+          "name": "labelKey",
+          "type": "string",
+          "description": "The field with each row's name. Defaults to the first text field."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "How many rows to show (default 5)."
+        },
+        {
+          "name": "secondaryKey",
+          "type": "string",
+          "description": "A field shown under the name, e.g. the city or the plan."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Heading, e.g. \"Top customers\"."
+        },
+        {
+          "name": "valueKey",
+          "type": "string",
+          "description": "The field to rank by. Defaults to the first numeric field."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-rank-list",
+          "example": "<br-rank-list items=\"[\u2026]\"></br-rank-list>",
+          "props": [
+            {
+              "name": "items",
+              "required": true,
+              "type": "unknown[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "currency",
+              "type": "string"
+            },
+            {
+              "name": "format",
+              "type": "\"number\" | \"currency\" | \"percent\" | \"compact\""
+            },
+            {
+              "name": "label-key",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            },
+            {
+              "name": "secondary-key",
+              "type": "string"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "value-key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Timeline",
+      "aliases": [
+        "ActivityFeed",
+        "Feed",
+        "EventLog",
+        "History"
+      ],
+      "description": "Recent events in time order, each with a status colour: orders, deliveries, incidents, appointments.",
+      "usageRules": [
+        "Bind items newest first and set timeKey and titleKey",
+        "Set statusKey so delivered, pending and failed get their colours",
+        "Don't use Timeline for numbers; use Chart"
+      ],
+      "example": "<Timeline title=\"Latest orders\" items={orders} timeKey=\"date\" titleKey=\"customer\" descriptionKey=\"order\" statusKey=\"status\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "items",
+          "type": "unknown[]",
+          "required": true,
+          "description": "The events, newest first (bind a data result here)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "descriptionKey",
+          "type": "string",
+          "description": "A field with more detail, shown under the headline."
+        },
+        {
+          "name": "limit",
+          "type": "number",
+          "description": "How many events to show (default 8)."
+        },
+        {
+          "name": "statusKey",
+          "type": "string",
+          "description": "A field whose value sets the dot's colour: success/delivered/paid, warning/pending/shipped, danger/failed/refunded/cancelled."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "timeKey",
+          "type": "string",
+          "description": "The field with each event's time or date."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Heading, e.g. \"Recent activity\"."
+        },
+        {
+          "name": "titleKey",
+          "type": "string",
+          "description": "The field with each event's headline. Defaults to the first text field."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-timeline",
+          "example": "<br-timeline items=\"[\u2026]\"></br-timeline>",
+          "props": [
+            {
+              "name": "items",
+              "required": true,
+              "type": "unknown[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "description-key",
+              "type": "string"
+            },
+            {
+              "name": "limit",
+              "type": "number"
+            },
+            {
+              "name": "status-key",
+              "type": "string"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "time-key",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "title-key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Funnel",
+      "aliases": [
+        "Conversion",
+        "Pipeline",
+        "Steps"
+      ],
+      "description": "Steps people pass through in order (visit, trial, paid), with the share that reaches each next step.",
+      "usageRules": [
+        "Bind steps in order, first to last",
+        "Use for conversion, not for unrelated categories"
+      ],
+      "example": "<Funnel title=\"Trial to paid\" steps={steps} labelKey=\"step\" valueKey=\"people\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "steps",
+          "type": "unknown[]",
+          "required": true,
+          "description": "The steps in order, first to last (bind a data result here)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "format",
+          "type": "\"number\" | \"currency\" | \"percent\" | \"compact\"",
+          "description": "How to show values: \"number\", \"currency\", \"percent\" or \"compact\"."
+        },
+        {
+          "name": "labelKey",
+          "type": "string",
+          "description": "The field with each step's name. Defaults to the first text field."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Heading, e.g. \"Trial to paid\"."
+        },
+        {
+          "name": "valueKey",
+          "type": "string",
+          "description": "The field with how many reached the step. Defaults to the first numeric field."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-funnel",
+          "example": "<br-funnel steps=\"[\u2026]\"></br-funnel>",
+          "props": [
+            {
+              "name": "steps",
+              "required": true,
+              "type": "unknown[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "format",
+              "type": "\"number\" | \"currency\" | \"percent\" | \"compact\""
+            },
+            {
+              "name": "label-key",
+              "type": "string"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "value-key",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
     }
   ],
   "rules": {},
