@@ -162,6 +162,2487 @@
           "tag": "br-input-text-area"
         }
       }
+    },
+    {
+      "name": "ButtonGroup",
+      "aliases": [
+        "SegmentedControl"
+      ],
+      "description": "A row or column of related Buttons.",
+      "example": "<ButtonGroup><Button label=\"Day\" /><Button label=\"Week\" /></ButtonGroup>",
+      "status": "stable",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactElement<ButtonProps, string | React.JSXElementConstructor<any>> | React.ReactElement<ButtonProps, string | React.JSXElementConstructor<any>>[]",
+          "required": true
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation (Orientation.HORIZONTAL | Orientation.VERTICAL)"
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+        },
+        {
+          "name": "theme",
+          "type": "string"
+        }
+      ],
+      "htmlAttributes": "div",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-button-group",
+          "example": "<br-button-group>\n  <br-button label=\"One\"></br-button>\n</br-button-group>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation (Orientation.HORIZONTAL | Orientation.VERTICAL)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Checkbox",
+      "replaces": [
+        "input[type=checkbox]"
+      ],
+      "description": "A single on/off choice with a label.",
+      "example": "<Checkbox label=\"Approved\" checked={ok} onChange={(e) => setOk(e.target.checked)} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": "Determines if the checkbox is checked or unchecked."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the checkbox uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the checkbox, making it unclickable."
+        },
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "description": "Sets the checkbox to an indeterminate state."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The label text displayed next to the checkbox."
+        },
+        {
+          "name": "onChange",
+          "type": "(e: React.ChangeEvent<HTMLInputElement, Element>) => void",
+          "description": "Function triggered when a selection is made."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the checkbox."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies a custom theme variation."
+        }
+      ],
+      "htmlAttributes": "input",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-checkbox",
+          "example": "<br-checkbox label=\"Label\"></br-checkbox>",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "indeterminate",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "checked (boolean)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "CheckboxGroup",
+      "description": "Several related checkboxes with a title.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactElement<CheckboxLabelProps, string | React.JSXElementConstructor<any>> | React.ReactElement<CheckboxLabelProps, string | React.JSXElementConstructor<any>>[]",
+          "required": true,
+          "description": "One or multiple `CheckboxLabel` components. Ensures type safety."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "A brief description under the title."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the component uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables all checkboxes in the group."
+        },
+        {
+          "name": "layout",
+          "type": "Layout (Layout.ROW | Layout.COLUMN)",
+          "description": "Defines the layout direction of the checkbox group."
+        },
+        {
+          "name": "onChange",
+          "type": "(selectedValues: string[]) => void",
+          "description": "Callback function triggered when the selection changes."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Controls the size of the checkboxes within the group."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The title displayed at the top of the checkbox group."
+        }
+      ],
+      "htmlAttributes": "div",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-checkbox-group",
+          "example": "<br-checkbox-group>\n  <br-checkbox label=\"One\"></br-checkbox>\n</br-checkbox-group>",
+          "props": [
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "layout",
+              "type": "Layout (Layout.ROW | Layout.COLUMN)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "selectedValues (string[])"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Radio",
+      "replaces": [
+        "input[type=radio]"
+      ],
+      "description": "One option inside a RadioGroup.",
+      "example": "<RadioGroup title=\"Shift\"><Radio label=\"Day\" checked /><Radio label=\"Night\" /></RadioGroup>",
+      "status": "stable",
+      "props": [
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": "Specifies whether the radio button is selected."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the radio button uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the radio button."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "The text displayed beside the radio button."
+        },
+        {
+          "name": "onChange",
+          "type": "(event: React.ChangeEvent<HTMLInputElement, Element>) => void",
+          "description": "Function triggered when the radio button is selected."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the radio button."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "htmlAttributes": "input",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-radio",
+          "example": "<br-radio label=\"Label\"></br-radio>",
+          "props": [
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "checked (boolean)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "RadioGroup",
+      "description": "Pick exactly one of a few options.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "children",
+          "type": "React.ReactElement<RadioLabelProps, string | React.JSXElementConstructor<any>> | React.ReactElement<RadioLabelProps, string | React.JSXElementConstructor<any>>[]",
+          "required": true,
+          "description": "Defines the child radio labels (only accepts `Radio` components)."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "A caption providing additional information about the radio group."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the group uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables all radio buttons in the group."
+        },
+        {
+          "name": "layout",
+          "type": "Layout (Layout.ROW | Layout.COLUMN)",
+          "description": "Defines the arrangement of radio buttons within the group."
+        },
+        {
+          "name": "onChange",
+          "type": "(selectedValue: string) => void",
+          "description": "Callback function triggered when a radio button is selected."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the radio buttons in the group."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations to the group."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The title displayed above the radio group."
+        }
+      ],
+      "htmlAttributes": "div",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-radio-group",
+          "example": "<br-radio-group>\n  <br-radio label=\"One\"></br-radio>\n</br-radio-group>",
+          "props": [
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "layout",
+              "type": "Layout (Layout.ROW | Layout.COLUMN)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "selectedValue (string)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Toggle",
+      "aliases": [
+        "Switch"
+      ],
+      "description": "Instant on/off setting, applied without a save button.",
+      "example": "<Toggle label=\"Alerts\" checked={on} onChange={setOn} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The text label displayed alongside the toggle switch."
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "description": "Defines if the toggle is checked (on or off)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the toggle uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the toggle, preventing user interaction."
+        },
+        {
+          "name": "iconLeft",
+          "type": "React.ReactElement",
+          "description": "Adds an icon before the toggle switch."
+        },
+        {
+          "name": "iconRight",
+          "type": "React.ReactElement",
+          "description": "Adds an icon after the toggle switch."
+        },
+        {
+          "name": "labelPosition",
+          "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)",
+          "description": "Determines the position of the label relative to the toggle."
+        },
+        {
+          "name": "onChange",
+          "type": "(checked: boolean) => void",
+          "description": "Callback function triggered when the toggle state changes."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the toggle."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations to the toggle."
+        }
+      ],
+      "htmlAttributes": "input",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-toggle",
+          "example": "<br-toggle label=\"Label\"></br-toggle>",
+          "props": [
+            {
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "checked",
+              "type": "boolean"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "label-position",
+              "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "checked (boolean)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "DatePicker",
+      "aliases": [
+        "Calendar",
+        "DateInput"
+      ],
+      "description": "Pick a date or a date range from a calendar.",
+      "example": "<DatePicker selectedDate={date} onChange={setDate} placeholder=\"Next service\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the DatePicker uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the DatePicker input field."
+        },
+        {
+          "name": "events",
+          "type": "Date[]",
+          "description": "Array of dates to highlight as events."
+        },
+        {
+          "name": "formatPattern",
+          "type": "string",
+          "description": "Custom format for the displayed date."
+        },
+        {
+          "name": "isRange",
+          "type": "boolean",
+          "description": "Enables date range selection."
+        },
+        {
+          "name": "onChange",
+          "type": "(date: Date | null) => void",
+          "description": "Callback function triggered when a new date is selected."
+        },
+        {
+          "name": "onRangeSelect",
+          "type": "(range: DateRange) => void",
+          "description": "Callback function triggered when a date range is selected."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Placeholder text displayed inside the input field."
+        },
+        {
+          "name": "range",
+          "type": "DateRange",
+          "description": "Defines the selected date range (start and end)."
+        },
+        {
+          "name": "selectedDate",
+          "type": "Date",
+          "description": "The currently selected date."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Defines the size of the DatePicker."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-date-picker",
+          "example": "<br-date-picker placeholder=\"Placeholder\"></br-date-picker>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "events",
+              "type": "Date[]"
+            },
+            {
+              "name": "format-pattern",
+              "type": "string"
+            },
+            {
+              "name": "is-range",
+              "type": "boolean"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "range",
+              "type": "DateRange"
+            },
+            {
+              "name": "selected-date",
+              "type": "Date"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "date (Date | null)"
+            },
+            {
+              "name": "br-range-select",
+              "detail": "range (DateRange)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Notification",
+      "aliases": [
+        "Alert",
+        "Banner",
+        "Flash",
+        "Callout"
+      ],
+      "description": "Info, success, warning or error message that stays on the page. For a brief message about something that just happened, use Toast.",
+      "usageRules": [
+        "Use type to convey meaning, never a custom colour"
+      ],
+      "example": "<Notification type={NotificationType.SUCCESS} title=\"Saved\" message=\"Brand Kit published.\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactElement",
+          "description": "The optional icon displayed alongside the notification."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "The message content inside the notification."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "description": "Function triggered when the close button is clicked."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the notification."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Selects the theme variant for styling."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "The title displayed in the notification."
+        },
+        {
+          "name": "type",
+          "type": "NotificationType (NotificationType.INFO | NotificationType.SUCCESS | NotificationType.WARNING | NotificationType.ERROR)",
+          "description": "Determines the type of notification (e.g., info, success, warning, error)."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-notification",
+          "example": "<br-notification></br-notification>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "NotificationType (NotificationType.INFO | NotificationType.SUCCESS | NotificationType.WARNING | NotificationType.ERROR)"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-close"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Tooltip",
+      "aliases": [
+        "Hint"
+      ],
+      "description": "Short help text on hover or focus.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "required": true,
+          "description": "The element the tooltip wraps around."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines the color mode of the tooltip."
+        },
+        {
+          "name": "content",
+          "type": "string",
+          "description": "The main content displayed inside the tooltip."
+        },
+        {
+          "name": "position",
+          "type": "TooltipPosition (TooltipPosition.TOP_LEFT | TooltipPosition.TOP_CENTER | TooltipPosition.TOP_RIGHT | TooltipPosition.BOTTOM_LEFT | TooltipPosition.BOTTOM_CENTER | TooltipPosition.BOTTOM_RIGHT | TooltipPosition.LEFT | TooltipPosition.RIGHT)",
+          "description": "Position of the tooltip relative to the element."
+        },
+        {
+          "name": "style",
+          "type": "TooltipStyle (TooltipStyle.SIMPLE | TooltipStyle.DESCRIPTIVE | TooltipStyle.CHART)",
+          "description": "Style of tooltip (simple, descriptive, chart)."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Defines the theme of the tooltip."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Title for descriptive and chart tooltips."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-tooltip",
+          "example": "<br-tooltip></br-tooltip>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "content",
+              "type": "string"
+            },
+            {
+              "name": "position",
+              "type": "TooltipPosition (TooltipPosition.TOP_LEFT | TooltipPosition.TOP_CENTER | TooltipPosition.TOP_RIGHT | TooltipPosition.BOTTOM_LEFT | TooltipPosition.BOTTOM_CENTER | TooltipPosition.BOTTOM_RIGHT | TooltipPosition.LEFT | TooltipPosition.RIGHT)"
+            },
+            {
+              "name": "tooltip-style",
+              "type": "TooltipStyle (TooltipStyle.SIMPLE | TooltipStyle.DESCRIPTIVE | TooltipStyle.CHART)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Avatar",
+      "description": "User picture or initials with presence state. To show a name next to it, use AvatarLabel.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true,
+          "description": "The initials to display if no image is provided. Should be 2 characters."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "Alternative text for the avatar image, used for accessibility."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the avatar uses light or dark mode."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Size of the avatar (small, medium, large)."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "URL of the avatar image. If not provided, initials will be displayed."
+        },
+        {
+          "name": "state",
+          "type": "AvatarState (AvatarState.DEFAULT | AvatarState.ONLINE | AvatarState.AWAY | AvatarState.BUSY | AvatarState.OFFLINE)",
+          "description": "The current state of the avatar, representing user presence."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Theme variation for styling the avatar."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-avatar",
+          "example": "<br-avatar initials=\"Initials\"></br-avatar>",
+          "props": [
+            {
+              "name": "initials",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "alt",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "src",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "AvatarState (AvatarState.DEFAULT | AvatarState.ONLINE | AvatarState.AWAY | AvatarState.BUSY | AvatarState.OFFLINE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "AvatarLabel",
+      "aliases": [
+        "UserLabel",
+        "ProfileName",
+        "AvatarWithName"
+      ],
+      "description": "Avatar with a name and optional caption beside it, e.g. the signed-in user or a person in a list.",
+      "example": "<AvatarLabel initials=\"TB\" name=\"Thiago Baptistella\" caption=\"Engineer\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "initials",
+          "type": "string",
+          "required": true,
+          "description": "The initials to display if no image is provided. Should be 2 characters."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "description": "The full name associated with the avatar."
+        },
+        {
+          "name": "alt",
+          "type": "string",
+          "description": "Alternative text for the avatar image, used for accessibility."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "Additional caption or role displayed below the name."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the avatar label uses light or dark mode."
+        },
+        {
+          "name": "icon",
+          "type": "React.ReactElement",
+          "description": "Optional icon displayed alongside the avatar label."
+        },
+        {
+          "name": "reverse",
+          "type": "boolean",
+          "description": "If true, reverses the avatar and label position."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Size of the avatar (small, medium, large)."
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "description": "URL of the avatar image. If not provided, initials will be displayed."
+        },
+        {
+          "name": "state",
+          "type": "AvatarState (AvatarState.DEFAULT | AvatarState.ONLINE | AvatarState.AWAY | AvatarState.BUSY | AvatarState.OFFLINE)",
+          "description": "The current state of the avatar, representing user presence."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Theme variation for styling the avatar label."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-avatar-label",
+          "example": "<br-avatar-label initials=\"Initials\" name=\"Name\"></br-avatar-label>",
+          "props": [
+            {
+              "name": "initials",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "alt",
+              "type": "string"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "reverse",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "src",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "AvatarState (AvatarState.DEFAULT | AvatarState.ONLINE | AvatarState.AWAY | AvatarState.BUSY | AvatarState.OFFLINE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "AvatarGroup",
+      "description": "Stack of avatars with an overflow count.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "avatars",
+          "type": "AvatarProps[]",
+          "required": true,
+          "description": "List of avatars to display in a grouped layout."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the avatar group uses light or dark mode."
+        },
+        {
+          "name": "maxDisplay",
+          "type": "number",
+          "description": "Maximum number of avatars to display before truncating."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Theme variation for styling the avatar group."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-avatar-group",
+          "example": "<br-avatar-group avatars=\"[\u2026]\"></br-avatar-group>",
+          "props": [
+            {
+              "name": "avatars",
+              "required": true,
+              "type": "AvatarProps[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "max-display",
+              "type": "number"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Breadcrumb",
+      "aliases": [
+        "Trail"
+      ],
+      "description": "Shows where the page sits in the hierarchy.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "items",
+          "type": "BreadcrumbItem[]",
+          "required": true,
+          "description": "An array of breadcrumb items to display."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the breadcrumb uses light or dark mode."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the breadcrumb size."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations to the breadcrumb."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-breadcrumb",
+          "example": "<br-breadcrumb items=\"[\u2026]\"></br-breadcrumb>",
+          "props": [
+            {
+              "name": "items",
+              "required": true,
+              "type": "BreadcrumbItem[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Divider",
+      "aliases": [
+        "Separator"
+      ],
+      "description": "Horizontal or vertical rule, optionally labelled.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the divider uses light or dark mode."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Optional label to be displayed within the divider."
+        },
+        {
+          "name": "labelAlignment",
+          "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)",
+          "description": "Aligns the label within the divider."
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation (Orientation.HORIZONTAL | Orientation.VERTICAL)",
+          "description": "Defines the orientation of the divider (horizontal or vertical)."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "htmlAttributes": "div",
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-divider",
+          "example": "<br-divider label=\"Label\"></br-divider>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "label-alignment",
+              "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)"
+            },
+            {
+              "name": "orientation",
+              "type": "Orientation (Orientation.HORIZONTAL | Orientation.VERTICAL)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Loader",
+      "aliases": [
+        "Spinner"
+      ],
+      "description": "Indeterminate loading indicator.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "Optional text displayed below the loader."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Determines the color mode of the loader."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations to the loader."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-loader",
+          "example": "<br-loader></br-loader>",
+          "props": [
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "ProgressBar",
+      "aliases": [
+        "Progress",
+        "Meter"
+      ],
+      "description": "Determinate progress from 0 to 100.",
+      "status": "stable",
+      "props": [
+        {
+          "name": "value",
+          "type": "number",
+          "required": true,
+          "description": "The current progress value as a percentage (0-100)."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Toggles between light and dark mode."
+        },
+        {
+          "name": "labelPosition",
+          "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)",
+          "description": "Determines where the progress label is displayed."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the size of the progress bar."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-progress-bar",
+          "example": "<br-progress-bar value=\"40\"></br-progress-bar>",
+          "props": [
+            {
+              "name": "value",
+              "required": true,
+              "type": "number"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "label-position",
+              "type": "Align (Align.LEFT | Align.CENTER | Align.RIGHT | Align.TOP | Align.BOTTOM | Align.NONE)"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "VideoPlayer",
+      "description": "Video with play, seek, volume and fullscreen controls.",
+      "status": "beta",
+      "props": [
+        {
+          "name": "src",
+          "type": "string",
+          "required": true,
+          "description": "The video source URL or local file path."
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "description": "Optional additional class names for styling."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines the color mode of the video player."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations to the video player."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-video-player",
+          "example": "<br-video-player src=\"Src\"></br-video-player>",
+          "props": [
+            {
+              "name": "src",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Modal",
+      "replaces": [
+        "dialog"
+      ],
+      "aliases": [
+        "Dialog",
+        "Popup",
+        "ConfirmDialog",
+        "Lightbox"
+      ],
+      "description": "A dialog that blocks the page until it's dealt with: confirmations, short forms. Focus stays inside; Escape and a click outside close it.",
+      "usageRules": [
+        "Use for decisions that block the flow; show information inline instead",
+        "Pass danger for destructive confirmations and say what is lost in description",
+        "Close it from onClose by setting open to false"
+      ],
+      "example": "<Modal open={open} onClose={() => setOpen(false)} title=\"Delete HT-204?\" description=\"Its service history is deleted too.\" primaryLabel=\"Delete\" danger onPrimary={remove} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true,
+          "description": "Shows the modal."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": true,
+          "description": "Heading of the modal; also its accessible name."
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "description": "The modal's content."
+        },
+        {
+          "name": "closeOnBackdrop",
+          "type": "boolean",
+          "description": "Closes on a click outside the modal. Turn off for forms that would lose input."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the modal uses light or dark mode."
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "description": "Makes the main button destructive, for deleting things."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "One sentence under the heading, read out when the modal opens."
+        },
+        {
+          "name": "footer",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "description": "Replaces the default buttons at the bottom."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "description": "Function triggered when the modal asks to close (Escape, the close button, a click outside). Set open to false."
+        },
+        {
+          "name": "onPrimary",
+          "type": "() => void",
+          "description": "Function triggered by the main button."
+        },
+        {
+          "name": "onSecondary",
+          "type": "() => void",
+          "description": "Function triggered by the second button. Defaults to closing the modal."
+        },
+        {
+          "name": "primaryLabel",
+          "type": "string",
+          "description": "Label of the main button, e.g. \"Save\". Leave out for no buttons."
+        },
+        {
+          "name": "secondaryLabel",
+          "type": "string",
+          "description": "Label of the second button. Defaults to \"Cancel\" when there's a main button."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Width: small (confirmations), medium (forms), large (detail views)."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-modal",
+          "example": "<br-modal open=\"Open\" heading=\"Title\"></br-modal>",
+          "props": [
+            {
+              "name": "open",
+              "required": true,
+              "type": "boolean"
+            },
+            {
+              "name": "heading",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "close-on-backdrop",
+              "type": "boolean"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "danger",
+              "type": "boolean"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "primary-label",
+              "type": "string"
+            },
+            {
+              "name": "secondary-label",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-close"
+            },
+            {
+              "name": "br-primary"
+            },
+            {
+              "name": "br-secondary"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Tabs",
+      "aliases": [
+        "TabBar",
+        "SegmentedTabs",
+        "TabList"
+      ],
+      "description": "Switch between views of the same thing. The selected tab's content goes in children.",
+      "usageRules": [
+        "Use for 2 to 7 views; use a Dropdown for more",
+        "Use variant pills for filters inside a card"
+      ],
+      "example": "<Tabs label=\"Truck details\" selected={tab} onChange={setTab} tabs={[{ label: \"Overview\", value: \"overview\" }, { label: \"Services\", value: \"services\", count: 3 }]}>\n  {tab === \"overview\" ? <Overview /> : <Services />}\n</Tabs>",
+      "status": "stable",
+      "props": [
+        {
+          "name": "tabs",
+          "type": "TabItem[]",
+          "required": true,
+          "description": "The tabs, in order."
+        },
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "description": "Content of the selected tab; it's shown in the tab panel."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the tabs use light or dark mode."
+        },
+        {
+          "name": "fullWidth",
+          "type": "boolean",
+          "description": "Stretches the tabs across the full width."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Names the set of tabs for screen readers, e.g. \"Truck details\"."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Function triggered when a tab is chosen (returns its value)."
+        },
+        {
+          "name": "selected",
+          "type": "string",
+          "description": "Value of the selected tab. Defaults to the first enabled tab."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the tab size."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "variant",
+          "type": "TabsVariant (TabsVariant.UNDERLINE | TabsVariant.PILLS)",
+          "description": "Underlined tabs (page sections) or pills (filters inside a card)."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-tabs",
+          "example": "<br-tabs tabs=\"[\u2026]\" label=\"Label\"></br-tabs>",
+          "props": [
+            {
+              "name": "tabs",
+              "required": true,
+              "type": "TabItem[]"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "full-width",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "selected",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "variant",
+              "type": "TabsVariant (TabsVariant.UNDERLINE | TabsVariant.PILLS)"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "value (string)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Table",
+      "replaces": [
+        "table"
+      ],
+      "aliases": [
+        "DataTable",
+        "Grid",
+        "DataGrid"
+      ],
+      "description": "Rows of data with headings, sorting and an empty state. Sorts itself unless manualSort.",
+      "usageRules": [
+        "Always pass a caption (captionHidden keeps it for screen readers)",
+        "Right-align number columns",
+        "Use CSS grid, not Table, for layout"
+      ],
+      "example": "<Table caption=\"Trucks due for service\" rowKey=\"id\" columns={[{ key: \"id\", label: \"Truck\", sortable: true }, { key: \"km\", label: \"Km\", align: \"right\", sortable: true }]} rows={trucks} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "columns",
+          "type": "TableColumn[]",
+          "required": true,
+          "description": "The columns, in order."
+        },
+        {
+          "name": "rows",
+          "type": "TableRow[]",
+          "required": true,
+          "description": "One object per row, keyed by column key."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "Describes the table for screen readers, e.g. \"Trucks due for service\". Shown above the table unless captionHidden."
+        },
+        {
+          "name": "captionHidden",
+          "type": "boolean",
+          "description": "Keeps the caption for screen readers only."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the table uses light or dark mode."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "description": "Shown when there are no rows."
+        },
+        {
+          "name": "manualSort",
+          "type": "boolean",
+          "description": "Leaves sorting to you (e.g. on the server, from onSort). Otherwise the table sorts its rows itself."
+        },
+        {
+          "name": "onRowClick",
+          "type": "(row: TableRow, index: number) => void",
+          "description": "Function triggered when a row is clicked or activated with Enter (returns the row and its index)."
+        },
+        {
+          "name": "onSort",
+          "type": "(key: string, direction: SortDirection) => void",
+          "description": "Function triggered when a sortable heading is clicked (returns the key and direction)."
+        },
+        {
+          "name": "rowKey",
+          "type": "string",
+          "description": "Key whose value identifies a row (keeps rows stable when sorting)."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Row height."
+        },
+        {
+          "name": "sort",
+          "type": "{ key: string; direction: SortDirection; }",
+          "description": "Sorted column and direction."
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "description": "Keeps the header visible while the table scrolls inside its container."
+        },
+        {
+          "name": "striped",
+          "type": "boolean",
+          "description": "Alternating row backgrounds."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-table",
+          "example": "<br-table columns=\"[\u2026]\" rows=\"[\u2026]\"></br-table>",
+          "props": [
+            {
+              "name": "columns",
+              "required": true,
+              "type": "TableColumn[]"
+            },
+            {
+              "name": "rows",
+              "required": true,
+              "type": "TableRow[]"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "caption-hidden",
+              "type": "boolean"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "empty-message",
+              "type": "string"
+            },
+            {
+              "name": "manual-sort",
+              "type": "boolean"
+            },
+            {
+              "name": "row-key",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "sort",
+              "type": "{ key: string; direction: SortDirection; }"
+            },
+            {
+              "name": "sticky-header",
+              "type": "boolean"
+            },
+            {
+              "name": "striped",
+              "type": "boolean"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-row-click",
+              "detail": "[row: TableRow, index: number]"
+            },
+            {
+              "name": "br-sort",
+              "detail": "[key: string, direction: SortDirection]"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Toast",
+      "aliases": [
+        "Snackbar",
+        "Flash",
+        "Notice"
+      ],
+      "description": "A brief message about something that just happened, in a corner of the screen. Closes itself; errors stay until dismissed.",
+      "usageRules": [
+        "Keep it to a few words",
+        "Use duration={0} for errors",
+        "Offer Undo with actionLabel instead of a confirmation Modal where you can"
+      ],
+      "example": "<Toast open={saved} onClose={() => setSaved(false)} type={NotificationType.SUCCESS} title=\"Saved\" actionLabel=\"Undo\" onAction={undo} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "description": "Label of an optional action, e.g. \"Undo\"."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the toast uses light or dark mode."
+        },
+        {
+          "name": "duration",
+          "type": "number",
+          "description": "Milliseconds before it closes itself; 0 keeps it open. Paused while hovered or focused."
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "description": "One sentence of detail."
+        },
+        {
+          "name": "onAction",
+          "type": "() => void",
+          "description": "Function triggered when the action is clicked. The toast closes too."
+        },
+        {
+          "name": "onClose",
+          "type": "() => void",
+          "description": "Function triggered when the toast closes (button, timer or action)."
+        },
+        {
+          "name": "open",
+          "type": "boolean",
+          "description": "Shows the toast. Set it again to show the toast another time."
+        },
+        {
+          "name": "position",
+          "type": "ToastPosition (ToastPosition.TOP_LEFT | ToastPosition.TOP_CENTER | ToastPosition.TOP_RIGHT | ToastPosition.BOTTOM_LEFT | ToastPosition.BOTTOM_CENTER | ToastPosition.BOTTOM_RIGHT | ToastPosition.INLINE)",
+          "description": "Where it appears on screen. \"inline\" keeps it in the page flow."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Short headline, e.g. \"Saved\"."
+        },
+        {
+          "name": "type",
+          "type": "NotificationType (NotificationType.INFO | NotificationType.SUCCESS | NotificationType.WARNING | NotificationType.ERROR)",
+          "description": "Info, success, warning or error. Errors are announced immediately to screen readers."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-toast",
+          "example": "<br-toast></br-toast>",
+          "props": [
+            {
+              "name": "action-label",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "duration",
+              "type": "number"
+            },
+            {
+              "name": "message",
+              "type": "string"
+            },
+            {
+              "name": "open",
+              "type": "boolean"
+            },
+            {
+              "name": "position",
+              "type": "ToastPosition (ToastPosition.TOP_LEFT | ToastPosition.TOP_CENTER | ToastPosition.TOP_RIGHT | ToastPosition.BOTTOM_LEFT | ToastPosition.BOTTOM_CENTER | ToastPosition.BOTTOM_RIGHT | ToastPosition.INLINE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "type",
+              "type": "NotificationType (NotificationType.INFO | NotificationType.SUCCESS | NotificationType.WARNING | NotificationType.ERROR)"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-action"
+            },
+            {
+              "name": "br-close"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Card",
+      "aliases": [
+        "Panel",
+        "Tile",
+        "Box"
+      ],
+      "description": "A surface that groups related content. With href or onClick the whole card is clickable.",
+      "usageRules": [
+        "Don't put a Card inside a Card",
+        "Give clickable cards a title: it's what screen readers announce"
+      ],
+      "example": "<Card title=\"HT-204\" description=\"Brake inspection due Friday\" href=\"/trucks/ht-204\" />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "children",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "description": "The card's content."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the card uses light or dark mode."
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "description": "One or two lines under the heading."
+        },
+        {
+          "name": "footer",
+          "type": "string | number | bigint | boolean | React.ReactElement | Iterable<React.ReactNode> | React.ReactPortal | Promise<AwaitedReactNode>",
+          "description": "Actions or meta shown at the bottom, e.g. Buttons."
+        },
+        {
+          "name": "headingLevel",
+          "type": "number",
+          "description": "Heading level for the title, so the page outline stays correct (2\u20136)."
+        },
+        {
+          "name": "href",
+          "type": "string",
+          "description": "Makes the whole card a link."
+        },
+        {
+          "name": "onClick",
+          "type": "() => void",
+          "description": "Makes the whole card clickable (the title becomes the button, so screen readers announce it)."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Inner spacing."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "description": "Heading of the card."
+        },
+        {
+          "name": "variant",
+          "type": "CardVariant (CardVariant.OUTLINED | CardVariant.ELEVATED | CardVariant.FILLED)",
+          "description": "Border, shadow or tinted background."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-card",
+          "example": "<br-card></br-card>",
+          "props": [
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "name": "heading-level",
+              "type": "number"
+            },
+            {
+              "name": "href",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "heading",
+              "type": "string"
+            },
+            {
+              "name": "variant",
+              "type": "CardVariant (CardVariant.OUTLINED | CardVariant.ELEVATED | CardVariant.FILLED)"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-click"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Badge",
+      "aliases": [
+        "Tag",
+        "Chip",
+        "Pill",
+        "StatusLabel",
+        "Lozenge"
+      ],
+      "description": "A small label for a status, count or category. Not clickable.",
+      "usageRules": [
+        "Use tone to convey meaning, never a custom colour",
+        "One or two words"
+      ],
+      "example": "<Badge label=\"Due soon\" tone={BadgeTone.WARNING} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "The short text in the badge: a status, a count or a category."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the badge uses light or dark mode."
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "description": "Shows a small dot before the label, for live states like \"Online\"."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the badge size."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "tone",
+          "type": "BadgeTone (BadgeTone.NEUTRAL | BadgeTone.BRAND | BadgeTone.INFO | BadgeTone.SUCCESS | BadgeTone.WARNING | BadgeTone.DANGER)",
+          "description": "What the badge means. Use the tone, never a custom colour."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-badge",
+          "example": "<br-badge label=\"Label\"></br-badge>",
+          "props": [
+            {
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "dot",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "tone",
+              "type": "BadgeTone (BadgeTone.NEUTRAL | BadgeTone.BRAND | BadgeTone.INFO | BadgeTone.SUCCESS | BadgeTone.WARNING | BadgeTone.DANGER)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Combobox",
+      "replaces": [
+        "datalist"
+      ],
+      "aliases": [
+        "Autocomplete",
+        "Typeahead",
+        "SearchSelect",
+        "Autosuggest"
+      ],
+      "description": "A select you can type in: search a long list and pick one. Pass name to send the value with a plain form.",
+      "usageRules": [
+        "Use for more than 15 options or when people know what they're looking for",
+        "Always pass a label",
+        "For server search, pass onSearch and filter={false}"
+      ],
+      "example": "<Combobox label=\"Depot\" value={depot} onChange={setDepot} options={depots.map((d) => ({ label: d.name, value: d.id }))} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "options",
+          "type": "ComboboxOption[]",
+          "required": true,
+          "description": "The options to search and pick from."
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "description": "Help or error text under the field."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the combobox uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the field."
+        },
+        {
+          "name": "emptyMessage",
+          "type": "string",
+          "description": "Shown when no option matches."
+        },
+        {
+          "name": "filter",
+          "type": "boolean",
+          "description": "Filters the options by what's typed. Turn off when onSearch loads already-filtered options."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Field label. Always give one."
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "description": "Shows \"Loading\u2026\" in the list while options are fetched."
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Field name, so the value is sent with a plain HTML form."
+        },
+        {
+          "name": "onChange",
+          "type": "(value: string) => void",
+          "description": "Function triggered when an option is picked (returns its value)."
+        },
+        {
+          "name": "onSearch",
+          "type": "(query: string) => void",
+          "description": "Function triggered as the person types (returns the text), to load options from a server."
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "description": "Text shown in the empty field."
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "description": "Marks the field as required."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the field size."
+        },
+        {
+          "name": "state",
+          "type": "State (State.DEFAULT | State.FOCUSED | State.ERROR | State.SUCCESS | State.WARNING | State.DISABLED)",
+          "description": "Validation state; error shows the caption in red."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "description": "Value of the selected option."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-combobox",
+          "example": "<br-combobox options=\"[\u2026]\" label=\"Label\" placeholder=\"Placeholder\"></br-combobox>",
+          "props": [
+            {
+              "name": "options",
+              "required": true,
+              "type": "ComboboxOption[]"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "empty-message",
+              "type": "string"
+            },
+            {
+              "name": "filter",
+              "type": "boolean"
+            },
+            {
+              "name": "label",
+              "type": "string"
+            },
+            {
+              "name": "loading",
+              "type": "boolean"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "placeholder",
+              "type": "string"
+            },
+            {
+              "name": "required",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "state",
+              "type": "State (State.DEFAULT | State.FOCUSED | State.ERROR | State.SUCCESS | State.WARNING | State.DISABLED)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            },
+            {
+              "name": "value",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-change",
+              "detail": "value (string)"
+            },
+            {
+              "name": "br-search",
+              "detail": "query (string)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
+    },
+    {
+      "name": "Menu",
+      "aliases": [
+        "ActionMenu",
+        "DropdownMenu",
+        "KebabMenu",
+        "Overflow",
+        "ContextMenu"
+      ],
+      "description": "A button that opens a list of actions (edit, duplicate, delete). For choosing a value, use Dropdown or Combobox.",
+      "usageRules": [
+        "Put destructive actions last, with danger and a divider",
+        "Up to about 8 actions"
+      ],
+      "example": "<Menu label=\"Actions\" onSelect={run} items={[{ label: \"Edit\", value: \"edit\" }, { label: \"Delete\", value: \"delete\", danger: true, divider: true }]} />",
+      "status": "stable",
+      "props": [
+        {
+          "name": "items",
+          "type": "MenuItem[]",
+          "required": true,
+          "description": "The actions, in order."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Text of the button that opens the menu, e.g. \"Actions\"."
+        },
+        {
+          "name": "align",
+          "type": "MenuAlign (MenuAlign.START | MenuAlign.END)",
+          "description": "Lines the menu up with the start or end of the button."
+        },
+        {
+          "name": "colorMode",
+          "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)",
+          "description": "Defines whether the menu uses light or dark mode."
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "description": "Disables the button."
+        },
+        {
+          "name": "onSelect",
+          "type": "(value: string) => void",
+          "description": "Function triggered when an action is chosen (returns its value)."
+        },
+        {
+          "name": "size",
+          "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)",
+          "description": "Adjusts the button and menu size."
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "description": "Applies theme variations."
+        }
+      ],
+      "frameworks": {
+        "web-components": {
+          "importPath": "@brandrail/kit/elements",
+          "tag": "br-menu",
+          "example": "<br-menu items=\"[\u2026]\" label=\"Label\"></br-menu>",
+          "props": [
+            {
+              "name": "items",
+              "required": true,
+              "type": "MenuItem[]"
+            },
+            {
+              "name": "label",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "name": "align",
+              "type": "MenuAlign (MenuAlign.START | MenuAlign.END)"
+            },
+            {
+              "name": "color-mode",
+              "type": "ColorMode (ColorMode.LIGHT | ColorMode.DARK)"
+            },
+            {
+              "name": "disabled",
+              "type": "boolean"
+            },
+            {
+              "name": "size",
+              "type": "Size (Size.SMALL | Size.MEDIUM | Size.LARGE)"
+            },
+            {
+              "name": "theme",
+              "type": "string"
+            }
+          ],
+          "events": [
+            {
+              "name": "br-select",
+              "detail": "value (string)"
+            }
+          ]
+        }
+      },
+      "importPath": "@brandrail/kit"
     }
   ],
   "rules": {},
