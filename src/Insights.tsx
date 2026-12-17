@@ -70,7 +70,7 @@ export function Insights() {
             </a>
           ))}
         </nav>
-        <span className="nw-model">{info ? (info.model ? `Model: ${info.model}` : "No model: add ANTHROPIC_API_KEY to .env") : ""}</span>
+        <span className="nw-model">{info ? (info.model ? `Model: ${info.model}` : "No model: pages from the data only (add ANTHROPIC_API_KEY to .env for AI)") : ""}</span>
       </header>
       <div className="nw-body">
         <aside className="nw-side">

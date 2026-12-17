@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
   const brandrailDir = resolve(import.meta.dirname, env.BRANDRAIL_DIR || "../../../../code/brandrail");
   const br = (p: string) => resolve(brandrailDir, p);
   return {
-    plugins: [react(), canvasApi({ brandrailDir, apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.CANVAS_MODEL || "claude-sonnet-5-5" })],
+    plugins: [react(), canvasApi({ brandrailDir, apiKey: env.ANTHROPIC_API_KEY || undefined, model: env.CANVAS_MODEL || "claude-haiku-5-5" })],
     resolve: {
       alias: {
         "@brandrail/canvas/react": br("packages/canvas/src/react.tsx"),

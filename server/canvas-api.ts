@@ -16,6 +16,7 @@ interface TurnLog {
   kind: string;
   title?: string;
   cached?: boolean;
+  instant?: boolean;
   spec: { nodes: Record<string, unknown> };
   gaps: Array<{ need: string; why?: string }>;
   usage: { input: number; output: number; cacheRead?: number; cacheWrite?: number; calls: number };
@@ -61,31 +62,38 @@ async function setup(env: CanvasEnv) {
   const load = (p: string) => import(pathToFileURL(join(env.brandrailDir, p)).href);
   const [engine, canvas] = await Promise.all([load("packages/engine/src/index.ts"), load("packages/canvas/src/server/index.ts")]);
   const config = JSON.parse(readFileSync(new URL("../brandrail.config.json", import.meta.url), "utf8"));
-  const model = env.apiKey ? canvas.anthropicModel({ apiKey: env.apiKey, model: env.model }) : undefined;
+  // Haiku with thinking off and low effort: well under a cent a page. Without a key, pages built straight from the data
+  // (and repeat questions) still work; the rest say a model is needed.
+  const cheap = env.model.startsWith("claude-haiku-") ? { thinking: { type: "disabled" }, effort: "low" } : {};
+  const model = env.apiKey
+    ? canvas.anthropicModel({ apiKey: env.apiKey, model: env.model, ...cheap })
+    : async () => {
+        throw new canvas.ModelUnavailable("no_model", "That one needs an AI model: add ANTHROPIC_API_KEY to northwind/.env and restart npm run dev. Meanwhile, ask for one of the things below.");
+      };
   const one = (ind: Industry) => {
     // Same components (Northwind's design system); the company's own Brand Kit.
     const catalog = engine.buildUiCatalog({ ...config, tokens: ind.tokens }, { org: ind.name, framework: "react" });
     const css = `${engine.kitBridgeCss(ind.tokens, { scope: "#nw-canvas" })}\n${catalog.layoutCss}\n${shellCss(ind.tokens)}`;
-    const handler = model
-      ? canvas.createCanvasHandler({
-          model,
-          catalog,
-          tools: ind.tools,
-          cache: fileCache(ind.id),
-          onTurn: async (r: TurnLog) => {
-            const s = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
-            const u = r.usage;
-            const head = `[canvas] ${ind.name} · ${r.kind}${r.title ? ` "${r.title}"` : ""}: ${s(r.timings.totalMs)}`;
-            if (r.cached) console.log(`${head} (instant: built before, data fetched fresh in ${r.timings.toolMs} ms) · ${Object.keys(r.spec.nodes).length} nodes`);
-            else
-              console.log(
-                `${head} (first content ${s(r.timings.firstPageMs ?? r.timings.totalMs)}, model ${s(r.timings.modelMs)} over ${u.calls} calls, tools ${r.timings.toolMs} ms)` +
-                  ` · tokens in ${u.input} + cache read ${u.cacheRead ?? 0} + cache write ${u.cacheWrite ?? 0}, out ${u.output} · ${Object.keys(r.spec.nodes).length} nodes`,
-              );
-            for (const g of r.gaps) console.log(`[canvas] gap: ${g.need}${g.why ? ` (${g.why})` : ""}`);
-          },
-        })
-      : undefined;
+    const handler = canvas.createCanvasHandler({
+      model,
+      instant: "first",
+      catalog,
+      tools: ind.tools,
+      cache: fileCache(ind.id),
+      onTurn: async (r: TurnLog) => {
+        const s = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+        const u = r.usage;
+        const head = `[canvas] ${ind.name} · ${r.kind}${r.title ? ` "${r.title}"` : ""}: ${s(r.timings.totalMs)}`;
+        if (r.instant) console.log(`${head} (instant: laid out from the data, no model) · ${Object.keys(r.spec.nodes).length} nodes`);
+        else if (r.cached) console.log(`${head} (instant: built before, data fetched fresh in ${r.timings.toolMs} ms) · ${Object.keys(r.spec.nodes).length} nodes`);
+        else
+          console.log(
+            `${head} (first content ${s(r.timings.firstPageMs ?? r.timings.totalMs)}, model ${s(r.timings.modelMs)} over ${u.calls} calls, tools ${r.timings.toolMs} ms)` +
+              ` · tokens in ${u.input} + cache read ${u.cacheRead ?? 0} + cache write ${u.cacheWrite ?? 0}, out ${u.output} · ${Object.keys(r.spec.nodes).length} nodes`,
+          );
+        for (const g of r.gaps) console.log(`[canvas] gap: ${g.need}${g.why ? ` (${g.why})` : ""}`);
+      },
+    });
     return { industry: ind, catalog, css, handler };
   };
   return new Map(INDUSTRIES.map((ind) => [ind.id, one(ind)]));
@@ -94,7 +102,10 @@ async function setup(env: CanvasEnv) {
 const readBody = (req: IncomingMessage) =>
   new Promise<Buffer>((ok, fail) => {
     const chunks: Buffer[] = [];
-    req.on("data", (c: Buffer) => chunks.push(c)).on("end", () => ok(Buffer.concat(chunks))).on("error", fail);
+    req
+      .on("data", (c: Buffer) => chunks.push(c))
+      .on("end", () => ok(Buffer.concat(chunks)))
+      .on("error", fail);
   });
 
 /** Runs a web-standard handler for a Node request and streams its response back. */
@@ -136,14 +147,15 @@ export function canvasApi(env: CanvasEnv): Plugin {
           const apps = await app!;
           const url = new URL(req.url, "http://localhost");
           if (url.pathname === "/api/industries")
-            return send(res, 200, INDUSTRIES.map(({ id, name, industry, about, suggestions }) => ({ id, name, industry, about, suggestions })));
+            return send(
+              res,
+              200,
+              INDUSTRIES.map(({ id, name, industry, about, suggestions }) => ({ id, name, industry, about, suggestions })),
+            );
           const one = apps.get(url.searchParams.get("industry") ?? "retail");
           if (!one) return send(res, 404, { error: "No such industry" });
           if (url.pathname === "/api/catalog") return send(res, 200, { catalog: one.catalog, css: one.css, model: env.apiKey ? env.model : null });
-          if (url.pathname === "/api/canvas") {
-            if (!one.handler) return send(res, 412, { error: "Add ANTHROPIC_API_KEY to northwind/.env and restart npm run dev." });
-            return await serve(one.handler, req, res);
-          }
+          if (url.pathname === "/api/canvas") return await serve(one.handler, req, res);
           send(res, 404, { error: "Not found" });
         } catch (e) {
           server.config.logger.error(`[canvas] ${(e as Error).stack}`);
